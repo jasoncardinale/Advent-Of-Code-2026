@@ -36,7 +36,7 @@ int main(void) {
 
         for (int j = 0; j < 3; j++) {
             if (numbers[i] > max_vals[j]) {
-                for (int k = 2; k >= j; k--) {
+                for (int k = 1; k >= j; k--) {
                     max_vals[k + 1] = max_vals[k];
                     max_numbers[k + 1] = max_numbers[k];
                 }

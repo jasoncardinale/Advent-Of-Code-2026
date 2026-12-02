@@ -36,7 +36,7 @@ int main(void) {
 
         for (int j = 0; j < 3; j++) {
             if (numbers[i] < min_vals[j]) {
-                for (int k = 2; k >= j; k--) {
+                for (int k = 1; k >= j; k--) {
                     min_vals[k + 1] = min_vals[k];
                     min_numbers[k + 1] = min_numbers[k];
                 }
