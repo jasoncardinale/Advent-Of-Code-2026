@@ -22,14 +22,33 @@ int main(void) {
 
         int val = atoi(line);
         numbers[val]++;
-
-        printf("%d\n", val);
     }
 
-    int max[] = { 0, 0, 0 };
+    int max_vals[] = { 0, 0, 0 };
+    int max_numbers[] = { 0, 0, 0 };
+
     for (int i = 0; i < 1000; i++) {
+        if (numbers[i] < 1) {
+            continue;
+        }
 
+        for (int j = 0; j < 3; j++) {
+            if (numbers[i] > max_vals[j]) {
+                max_vals[j] = numbers[i];
+                max_numbers[j] = i;
+                break;
+            }
+        }
     }
+
+    printf("%d - %d | %d - %d | %d - %d\n", max_numbers[0], max_vals[0], max_numbers[1], max_vals[1], max_numbers[2], max_vals[2]);
+
+    int product = 1;
+    for (int i = 0; i < 3; i++) {
+        product *= max_numbers[i];
+    }
+
+    printf("%d\n", product);
 
     free(line);
     fclose(fp);
