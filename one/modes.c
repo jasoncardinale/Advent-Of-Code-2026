@@ -8,6 +8,11 @@ int main(void) {
     size_t cap = 0;
     size_t len;
 
+    int numbers[1000];
+    for (int i = 0; i < 1000; i++) {
+        numbers[i] = 0;
+    }
+
     fp = fopen("input.txt", "r");
 
     while ((len = getline(&line, &cap, fp)) != -1) {
@@ -16,8 +21,14 @@ int main(void) {
         }
 
         int val = atoi(line);
+        numbers[val]++;
 
         printf("%d\n", val);
+    }
+
+    int max[] = { 0, 0, 0 };
+    for (int i = 0; i < 1000; i++) {
+
     }
 
     free(line);
