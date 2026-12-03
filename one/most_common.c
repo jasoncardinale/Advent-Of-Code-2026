@@ -6,12 +6,13 @@ int main(void) {
     char *line = NULL;
 
     size_t cap = 0;
-    size_t len;
+    ssize_t len;
 
     int numbers[1000];
     for (int i = 0; i < 1000; i++) {
         numbers[i] = 0;
     }
+    // Can do int numbers[1000] = {0}; instead
 
     fp = fopen("input.txt", "r");
 
@@ -31,8 +32,6 @@ int main(void) {
         if (numbers[i] < 1) {
             continue;
         }
-
-        printf("%d - %d\n", i, numbers[i]);
 
         for (int j = 0; j < 3; j++) {
             if (numbers[i] > max_vals[j]) {
