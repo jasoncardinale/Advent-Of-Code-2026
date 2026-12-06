@@ -40,9 +40,15 @@ int main(int argc, char *argv[]) {
                     continue;
                 }
 
+                if (i + (k - j) > 199) {
+                    continue;
+                }
+
                 int bottomleft = matrix[i + (k - j)][j];
                 int bottomright = matrix[i + (k - j)][k];
                 if (bottomleft && bottomright) {
+                    printf("TL: %d, %d); TR: (%d,%d)\n", i, j, i, k);
+                    printf("BL: %d, %d); BR: (%d,%d)\n\n", i + (k - j), j, i + (k - j), k);
                     total++;
                 }
             }
