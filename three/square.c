@@ -55,7 +55,6 @@ int main(int argc, char *argv[]) {
 
     printf("Total: %d\n", total);
 
-
     fclose(fp);
     return 0;
 }
