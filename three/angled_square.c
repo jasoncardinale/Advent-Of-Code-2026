@@ -27,27 +27,33 @@ int main(int argc, char *argv[]) {
         column++;
     }
 
-    for (int first_row = 0; first_row < 200; first_row++) {
-        for (int first_column = 0; first_column < 200; first_column++) {
-            int topleft = matrix[first_row][first_column];
-            if (!topleft) {
+    for (int tl_row = 0; tl_row < 200; tl_row++) {
+        for (int tl_column = 0; tl_column < 200; tl_column++) {
+            int tl = matrix[tl_row][tl_column];
+            if (!tl) {
                 continue;
             }
 
-            for (int second_row = first_row; second_row < 200; second_row++) {
-                for(int second_column = first_column + 1; second_column < 200; second_column++) {
-                    int topright = matrix[second_row][second_column];
-                    if (!topright) {
+            for (int tr_row = tl_row; tr_row < 200; tr_row++) {
+                for(int tr_column = tl_column + 1; tr_column < 200; tr_column++) {
+                    int tr = matrix[tr_row][tr_column];
+                    if (!tr) {
                         continue;
                     }
 
-                    // if (first_row + (second_column - first_column) > 199) {
-                    //     continue;
-                    // }
+                    int bl_row = tl_row + (tr_column - tl_column);
+                    int bl_column = tl_column - (tr_row - tl_row);
+                    int br_row = tr_row + (tr_column - tl_column);
+                    int br_column = tr_column - (tr_row - tl_row);
+                    if (bl_row > 199 || bl_column < 0 || br_row > 199 || br_column < 0) {
+                        continue;
+                    }
 
-                    int bottomleft = matrix[first_row + (second_column - first_column)][first_column];
-                    int bottomright = matrix[first_row + (second_row - first_column)][second_row];
+                    int bottomleft = matrix[bl_row][bl_column];
+                    int bottomright = matrix[br_row][br_column];
                     if (bottomleft && bottomright) {
+                        printf("TL: %d, %d)d; TR: (%d,%d)\n", tl_row, tl_column, tr_row, tr_column);
+                        printf("BL: %d, %d); BR: (%d,%d)\n\n", bl_row, bl_column, br_row, br_column);
                         total++;
                     }
                 }
