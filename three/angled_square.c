@@ -52,8 +52,6 @@ int main(int argc, char *argv[]) {
                     int bottomleft = matrix[bl_row][bl_column];
                     int bottomright = matrix[br_row][br_column];
                     if (bottomleft && bottomright) {
-                        printf("TL: %d, %d)d; TR: (%d,%d)\n", tl_row, tl_column, tr_row, tr_column);
-                        printf("BL: %d, %d); BR: (%d,%d)\n\n", bl_row, bl_column, br_row, br_column);
                         total++;
                     }
                 }
