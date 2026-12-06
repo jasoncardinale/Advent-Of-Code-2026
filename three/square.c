@@ -11,6 +11,7 @@ int main(int argc, char *argv[]) {
     int row = 0;
     int column = 0;
     int matrix[200][200] = {0};
+    int total = 0;
 
     while ((c = getc(fp)) != EOF) {
         if (c == '\n') {
@@ -33,16 +34,24 @@ int main(int argc, char *argv[]) {
                 continue;
             }
 
-            for (int k = j; k < 200; k++) {
+            for (int k = j + 1; k < 200; k++) {
                 int topright = matrix[i][k];
                 if (!topright) {
                     continue;
                 }
 
-                int bottomleft = matrix[]
+                int bottomleft = matrix[i + (k - j)][j];
+                int bottomright = matrix[i + (k - j)][k];
+                if (bottomleft && bottomright) {
+                    printf("TL: %d, %d); TR: (%d,%d)\n", i, j, i, k);
+                    printf("BL: %d, %d); BR: (%d,%d)\n\n", i + (k - j), j, i + (k - j), k);
+                    total++;
+                }
             }
         }
     }
+
+    printf("Total: %d\n", total);
 
 
     fclose(fp);
